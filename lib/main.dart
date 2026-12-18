@@ -1,73 +1,105 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const BanquePayApp());
+void main() => runApp(MyApp());
 
-class BanquePayApp extends StatelessWidget {
-  const BanquePayApp({super.key});
+class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Banque Pay',
-      theme: ThemeData(primarySwatch: Colors.green, useMaterial3: true),
-      home: const HomePage(),
+      home: HomePage(),
     );
   }
 }
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
   @override
-  State<HomePage> createState() => _HomePageState();
+  _HomePageState createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  double balance = 12500.0;
-  int index = 0;
-  final List<String> history = ['+ 5000 MRU - Virement recu', '- 1200 MRU - Paiement Boutique'];
+  double solde = 9988.8;
+  double benef = 0.2;
+  int count = 1;
+  List<String> history = ["Memma -> Oussa - 11.2 MRU"];
 
-  void addMoney(double v, String label) {
-    setState(() { balance += v; history.insert(0, label); });
+  TextEditingController nameCtrl = TextEditingController();
+  TextEditingController amountCtrl = TextEditingController();
+
+  void envoyer() {
+    double m = double.tryParse(amountCtrl.text) ?? 0;
+    if (m <= 0 || nameCtrl.text.isEmpty) return;
+    setState(() {
+      solde -= m;
+      benef += 0.2;
+      count++;
+      history.add("${nameCtrl.text} - $m MRU");
+      nameCtrl.clear();
+      amountCtrl.clear();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Banque Pay'), centerTitle: true, backgroundColor: Colors.green),
+      appBar: AppBar(
+        title: Text("🌍 Transfert International"),
+        backgroundColor: Colors.blue[900],
+        centerTitle: true,
+      ),
       body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
+        padding: EdgeInsets.all(12),
+        child: ListView(
           children: [
-            Container(
-              width: double.infinity, padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(color: Colors.green, borderRadius: BorderRadius.circular(20)),
-              child: Column(children: [
-                const Text('Solde Total', style: TextStyle(color: Colors.white)),
-                Text('${balance.toStringAsFixed(0)} MRU', style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.bold)),
-                const Text('internationalapay27-beep', style: TextStyle(color: Colors.white70)),
-              ]),
+            Card(
+              color: Colors.blue[900],
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Column(
+                  children: [
+                    Text("Memma - Nouakchott",
+                        style: TextStyle(color: Colors.white)),
+                    SizedBox(height: 8),
+                    Text("Solde Total: $solde MRU",
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold)),
+                    Text("💰 الربح: $benef MRU - Transferts: $count",
+                        style: TextStyle(color: Colors.white)),
+                  ],
+                ),
+              ),
             ),
-            const SizedBox(height: 16),
-            Row(children: [
-              Expanded(child: ElevatedButton(onPressed: () { addMoney(1000, '+ 1000 MRU - Recharge'); }, child: const Text('Recharger'))),
-              const SizedBox(width: 10),
-              Expanded(child: ElevatedButton(onPressed: () { addMoney(-500, '- 500 MRU - Envoyer'); }, child: const Text('Envoyer'))),
-            ]),
-            const SizedBox(height: 16),
-            const Align(alignment: Alignment.centerLeft, child: Text('Historique', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))),
-            const SizedBox(height: 8),
-            Expanded(child: ListView(children: history.map((e) => Card(child: ListTile(title: Text(e)))).toList())),
+            SizedBox(height: 10),
+            TextField(
+              controller: nameCtrl,
+              decoration: InputDecoration(
+                  labelText: "اسم المستقبل", border: OutlineInputBorder()),
+            ),
+            SizedBox(height: 8),
+            TextField(
+              controller: amountCtrl,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(
+                  labelText: "المبلغ MRU", border: OutlineInputBorder()),
+            ),
+            SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: envoyer,
+              child: Text("Envoyer - إرسال"),
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.green,
+                  padding: EdgeInsets.all(14)),
+            ),
+            SizedBox(height: 15),
+            Text("📋 التحويلات:",
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+            ...history.map((h) => Card(
+                  child: ListTile(title: Text(h)),
+                )),
           ],
         ),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: index,
-        onTap: (i) => setState(() => index = i),
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Accueil'),
-          BottomNavigationBarItem(icon: Icon(Icons.send), label: 'Envoyer'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil'),
-        ],
       ),
     );
   }
