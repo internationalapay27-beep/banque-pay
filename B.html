@@ -5,64 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Banque Pay</title>
 <style>
-*{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#f3f0ff;padding:15px}
-.card{background:#fff;border-radius:20px;padding:18px;max-width:450px;margin:auto;box-shadow:0 5px 20px #ddd}
-.purple{background:linear-gradient(135deg,#7C3AED,#A855F7,#C084FC);color:#fff;border-radius:20px;padding:20px}
-.purple h2{margin:5px 0;font-size:32px}
-button{width:100%;padding:15px;border:0;border-radius:14px;font-size:18px;font-weight:bold;margin-top:10px;cursor:pointer}
+.card{background:#fff;border-radius:20px;padding:18px;max-width:450px;margin:auto}
+.purple{background:linear-gradient(135deg,#7C3AED,#A855F7);color:#fff;border-radius:20px;padding:20px}
+button{width:100%;padding:15px;border:0;border-radius:14px;font-size:18px;font-weight:bold;margin-top:10px}
 .btn-buy{background:#7C3AED;color:#fff}
-.btn-transfer{background:#fff;color:#7C3AED;border:2px solid #7C3AED}
+.btn-trans{background:#fff;color:#7C3AED;border:2px solid #7C3AED}
+.btn-emp{background:#000;color:#22c55e;border:2px solid #22c55e}
+.btn-client{background:#f0f0f0;color:#000}
 input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin-top:8px}
-.small{text-align:center;color:#666;font-size:13px;margin-top:12px}
 .box{background:#f9f5ff;padding:12px;border-radius:14px;margin-top:12px;display:none}
+.small{text-align:center;color:#666;font-size:13px}
 </style>
 </head>
 <body>
 <div class="card">
-
-<div class="purple">
-<p>Banque Pay 🟣</p>
-<h2 id="bal">0 MRU</h2>
-<p>المركز الرئيسي - جميع الدول 🌍</p>
-<p>**** 2222</p>
-</div>
-
+<div class="purple"><p>Banque Pay 🟣</p><h2>0 MRU</h2><p>**** 2222 - جميع الدول 🌍</p></div>
 <button class="btn-buy" onclick="show('buy')">🛒 شراء اختياري</button>
-<button class="btn-transfer" onclick="show('trans')">💸 تحويل اختياري</button>
-
-<div id="buy" class="box">
-<h3>🛒 شراء</h3>
-<select><option>Electricité</option><option>Coiffure</option><option>Pharmacie</option><option>Livraison</option><option>تعبئة الهاتف</option></select>
-<input placeholder="المبلغ">
-<button class="btn-buy" onclick="alert('تم الشراء - تجريبي')">شراء الآن</button>
-</div>
-
-<div id="trans" class="box">
-<h3>💸 تحويل</h3>
-<label>من :</label>
-<select id="from"><option>Banque Pay - الرئيسي</option><option>Sedad - اختياري</option><option>Bankily - اختياري</option><option>Masrvi - اختياري</option></select>
-<label>إلى :</label>
-<select><option>Sedad</option><option>Bankily</option><option>Banque Pay</option><option>دولي</option></select>
-<input id="phone" placeholder="رقم المستلم">
-<input id="amt" type="number" placeholder="المبلغ MRU">
-<button class="btn-buy" onclick="send()">تحويل الآن</button>
-<p id="msg"></p>
-</div>
-
-<p class="small">المركز : Banque Pay | Sedad اختياري<br>صاحب التطبيق / زبون</p>
-
+<button class="btn-trans" onclick="show('trans')">💸 تحويل اختياري</button>
+<button class="btn-emp" onclick="show('emp')">🖤 دخول موظف - ثياب سوداء</button>
+<button class="btn-client" onclick="show('client')">👤 دخول زبون</button>
+<div id="buy" class="box"><h3>🛒 شراء</h3><select><option>Electricité</option><option>تعبئة</option><option>Pharmacie</option></select><input placeholder="المبلغ"><button class="btn-buy">شراء</button></div>
+<div id="trans" class="box"><h3>💸 تحويل</h3><select><option>Banque Pay</option><option>Sedad</option></select><input placeholder="رقم المستلم"><input placeholder="المبلغ"><button class="btn-buy">تحويل</button></div>
+<div id="emp" class="box"><h3>🖤 موظف - ثياب سوداء</h3><input placeholder="اسم الموظف"><input placeholder="كود الموظف"><button class="btn-emp">دخول</button><p>الموظف يشوف عمليات اليوم فقط</p></div>
+<div id="client" class="box"><h3>👤 زبون</h3><input placeholder="رقم الهاتف"><button class="btn-buy">دخول</button></div>
+<p class="small">المركز Banque Pay | Sedad اختياري<br>موظفين : ثياب سوداء + كتابة خضراء</p>
 </div>
 <script>
 function show(id){
-document.getElementById('buy').style.display=id=='buy'?'block':'none';
-document.getElementById('trans').style.display=id=='trans'?'block':'none';
-}
-function send(){
-let a=document.getElementById('amt').value;
-let p=document.getElementById('phone').value;
-if(!p||!a){document.getElementById('msg').innerText='دخل الرقم و المبلغ';return}
-document.getElementById('msg').innerText='تم التحويل - تجريبي - ربط Sedad الحقيقي بعد API';
+['buy','trans','emp','client'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none')
 }
 </script>
 </body>
