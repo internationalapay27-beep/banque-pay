@@ -1,69 +1,23 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Banque Pay - جميع الخدمات</title>
-<style>
-body{margin:0;font-family:Arial;background:#f3f0ff;padding:12px}
-.card{background:#fff;border-radius:20px;padding:15px;max-width:480px;margin:auto}
-.purple{background:linear-gradient(135deg,#7C3AED,#A855F7);color:#fff;border-radius:20px;padding:20px}
-button{width:100%;padding:14px;border:0;border-radius:14px;font-size:17px;font-weight:bold;margin-top:9px}
-.btn-buy{background:#7C3AED;color:#fff}
-.btn-trans{background:#fff;color:#7C3AED;border:2px solid #7C3AED}
-.btn-emp{background:#000;color:#22c55e;border:2px solid #22c55e}
-.btn-client{background:#f0f0f0;color:#000}
-.btn-serv{background:#fff;color:#000;border:2px solid #eee;text-align:right}
-input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin-top:8px;box-sizing:border-box}
-.box{background:#f9f5ff;padding:12px;border-radius:14px;margin-top:12px;display:none}
-.msg{background:#dcfce7;padding:12px;border-radius:12px;margin-top:10px;text-align:center;font-weight:bold;display:none}
-.small{text-align:center;color:#666;font-size:13px}
-h3{margin:5px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid button{font-size:14px;padding:12px}
-</style>
-</head>
-<body>
-<div class="card">
-<div class="purple"><p>Banque Pay 🟣</p><h2>0 MRU</h2><p>**** 2222 - جميع الدول 🌍</p></div>
-
-<button class="btn-buy" onclick="show('buy')">🛒 شراء - جميع الخدمات</button>
-<button class="btn-trans" onclick="show('trans')">💸 تحويل اموال</button>
-<button class="btn-emp" onclick="show('emp')">🖤 دخول موظف - ثياب سوداء</button>
-<button class="btn-client" onclick="show('client')">👤 دخول زبون</button>
-
-<!-- جميع الخدمات -->
-<div id="buy" class="box">
-<h3>🛒 جميع الخدمات</h3>
-<div class="grid">
-<button class="btn-serv" onclick="openServ('🏨 فندق')">🏨 فندق</button>
-<button class="btn-serv" onclick="openServ('🏠 برتمان')">🏠 برتمان</button>
-<button class="btn-serv" onclick="openServ('🚗 بيع سيارات')">🚗 سيارات</button>
-<button class="btn-serv" onclick="openServ('🚛 شاحنات')">🚛 شاحنات</button>
-<button class="btn-serv" onclick="openServ('📺 قناة اخبار')">📺 اخبار</button>
-<button class="btn-serv" onclick="openServ('🐟 بيع اسماك')">🐟 اسماك</button>
-<button class="btn-serv" onclick="openServ('👞 احذية رجال')">👞 احذية رجال</button>
-<button class="btn-serv" onclick="openServ('👠 احذية نساء')">👠 احذية نساء</button>
-<button class="btn-serv" onclick="openServ('👗 ملابس')">👗 ملابس</button>
-<button class="btn-serv" onclick="openServ('📱 هواتف')">📱 هواتف</button>
-<button class="btn-serv" onclick="openServ('💻 حواسيب')">💻 حواسيب</button>
-<button class="btn-serv" onclick="openServ('🛋️ اثاث')">🛋️ اثاث</button>
-<button class="btn-serv" onclick="openServ('💊 صيدلية')">💊 صيدلية</button>
-<button class="btn-serv" onclick="openServ('⚡ كهرباء')">⚡ كهرباء</button>
-<button class="btn-serv" onclick="openServ('💧 ماء')">💧 ماء</button>
-<button class="btn-serv" onclick="openServ('🌐 انترنت')">🌐 انترنت</button>
-<button class="btn-serv" onclick="openServ('🍔 مطعم')">🍔 مطعم</button>
-<button class="btn-serv" onclick="openServ('🛒 سوبر ماركت')">🛒 ماركت</button>
+<!-- زيد هاذي في قسم الشراء، تحت الخدمات -->
+<div style="margin-top:10px">
+<h3>➕ إضافة خدمة جديدة</h3>
+<input id="newName" placeholder="اسم الخدمة الجديدة - مثال : بيع ذهب">
+<input id="newPrice" placeholder="السعر - اختياري">
+<button class="btn-buy" onclick="addServ()">➕ إضافة</button>
 </div>
-<div id="servDetail" style="display:none;margin-top:10px">
-<h3 id="servTitle"></h3>
-<input id="servInput" placeholder="اكتب طلبك - مثال : فندق 2 ليلة">
-<input placeholder="المبلغ MRU">
-<button class="btn-buy" onclick="msg('تم طلب الخدمة بنجاح ✅ - سوف نتصل بك')">اطلب الآن</button>
-</div>
-</div>
+<div id="newList"></div>
 
-<div id="trans" class="box">
-<h3>💸 تحويل اموال</h3>
-<select><option>Banque Pay</option><option>Sedad</option><option>Bankily</option><option>Masrvi</option><option>Click</option><option>تحويل دولي</option></select>
-<input placeholder
+<script>
+function addServ(){
+let n=document.getElementById('newName').value;
+let p=document.getElementById('newPrice').value;
+if(!n){alert('اكتب اسم الخدمة');return}
+let d=document.createElement('div');
+d.style.cssText='background:#fff;padding:12px;border-radius:12px;margin-top:8px;border:1px solid #eee';
+d.innerHTML='✅ '+n+' - '+(p?p+' MRU':'سعر اختياري');
+document.getElementById('newList').appendChild(d);
+msg('تمت إضافة الخدمة بنجاح ✅ - '+n);
+document.getElementById('newName').value='';
+document.getElementById('newPrice').value='';
+}
+</script>
