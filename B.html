@@ -15,25 +15,33 @@ button{width:100%;padding:15px;border:0;border-radius:14px;font-size:18px;font-w
 .btn-client{background:#f0f0f0;color:#000}
 input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin-top:8px}
 .box{background:#f9f5ff;padding:12px;border-radius:14px;margin-top:12px;display:none}
+.msg{background:#dcfce7;padding:12px;border-radius:12px;margin-top:10px;text-align:center;font-weight:bold;display:none}
 .small{text-align:center;color:#666;font-size:13px}
 </style>
 </head>
 <body>
 <div class="card">
-<div class="purple"><p>Banque Pay 🟣</p><h2>0 MRU</h2><p>**** 2222 - جميع الدول 🌍</p></div>
+<div class="purple"><p>Banque Pay 🟣</p><h2>0 MRU</h2><p>**** 2222</p></div>
 <button class="btn-buy" onclick="show('buy')">🛒 شراء اختياري</button>
 <button class="btn-trans" onclick="show('trans')">💸 تحويل اختياري</button>
 <button class="btn-emp" onclick="show('emp')">🖤 دخول موظف - ثياب سوداء</button>
 <button class="btn-client" onclick="show('client')">👤 دخول زبون</button>
-<div id="buy" class="box"><h3>🛒 شراء</h3><select><option>Electricité</option><option>تعبئة</option><option>Pharmacie</option></select><input placeholder="المبلغ"><button class="btn-buy">شراء</button></div>
-<div id="trans" class="box"><h3>💸 تحويل</h3><select><option>Banque Pay</option><option>Sedad</option></select><input placeholder="رقم المستلم"><input placeholder="المبلغ"><button class="btn-buy">تحويل</button></div>
-<div id="emp" class="box"><h3>🖤 موظف - ثياب سوداء</h3><input placeholder="اسم الموظف"><input placeholder="كود الموظف"><button class="btn-emp">دخول</button><p>الموظف يشوف عمليات اليوم فقط</p></div>
-<div id="client" class="box"><h3>👤 زبون</h3><input placeholder="رقم الهاتف"><button class="btn-buy">دخول</button></div>
+
+<div id="buy" class="box"><h3>🛒 شراء</h3><input placeholder="المبلغ"><button class="btn-buy" onclick="msg('تم الشراء بنجاح ✅')">شراء</button></div>
+<div id="trans" class="box"><h3>💸 تحويل</h3><input placeholder="رقم المستلم"><input placeholder="المبلغ"><button class="btn-buy" onclick="msg('تم التحويل بنجاح ✅')">تحويل</button></div>
+<div id="emp" class="box"><h3>🖤 موظف - ثياب سوداء</h3><input placeholder="اسم الموظف"><input placeholder="كود الموظف"><button class="btn-emp" onclick="msg('تم دخول الموظف بنجاح 🖤 - ثياب سوداء')">دخول</button></div>
+<div id="client" class="box"><h3>👤 زبون</h3><input placeholder="رقم الهاتف"><button class="btn-buy" onclick="msg('تم دخول الزبون بنجاح 👤')">دخول</button></div>
+
+<div id="m" class="msg"></div>
 <p class="small">المركز Banque Pay | Sedad اختياري<br>موظفين : ثياب سوداء + كتابة خضراء</p>
 </div>
 <script>
 function show(id){
 ['buy','trans','emp','client'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none')
+}
+function msg(t){
+let m=document.getElementById('m');
+m.style.display='block'; m.innerText=t;
 }
 </script>
 </body>
