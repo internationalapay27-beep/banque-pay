@@ -3,91 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Banque Pay - اختياري</title>
+<title>Banque Pay - المتجر - مشتريات اليوم</title>
 <style>
 body{margin:0;font-family:Arial;background:#f3f0ff;padding:12px}
-.card{background:#fff;border-radius:20px;padding:15px;max-width:480px;margin:auto}
+.card{background:#fff;border-radius:20px;padding:15px;max-width:560px;margin:auto}
 .purple{background:linear-gradient(135deg,#7C3AED,#A855F7);color:#fff;border-radius:20px;padding:20px}
 button{width:100%;padding:14px;border:0;border-radius:14px;font-size:17px;font-weight:bold;margin-top:9px}
 .btn-buy{background:#7C3AED;color:#fff}
+.btn-store{background:#000;color:#fff}
 .btn-trans{background:#fff;color:#7C3AED;border:2px solid #7C3AED}
 .btn-emp{background:#000;color:#22c55e;border:2px solid #22c55e}
-.btn-client{background:#f0f0f0;color:#000}
-.btn-serv{background:#fff;color:#000;border:2px solid #eee;text-align:right}
 input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin-top:8px;box-sizing:border-box}
 .box{background:#f9f5ff;padding:12px;border-radius:14px;margin-top:12px;display:none}
 .msg{background:#dcfce7;padding:12px;border-radius:12px;margin-top:10px;text-align:center;font-weight:bold;display:none}
 .small{text-align:center;color:#666;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid button{font-size:14px;padding:12px}
-.opt{color:#7C3AED;font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px;background:#fff}
+th,td{border:1px solid #ddd;padding:7px;text-align:center}
+th{background:#7C3AED;color:#fff}
+.total{background:#000;color:#22c55e;font-weight:bold;font-size:16px;text-align:center;padding:12px;border-radius:12px;margin-top:10px}
+label{font-weight:bold;font-size:14px;margin-top:10px;display:block}
+.prod{background:#fff;border:1px solid #eee;border-radius:16px;padding:10px;margin-top:10px;text-align:center}
+.prod img{width:100%;height:180px;object-fit:cover;border-radius:12px;background:#eee}
+.price{color:#7C3AED;font-weight:bold;font-size:16px}
+.stock{color:#16a34a;font-weight:bold}
+.ref{background:#000;color:#fff;padding:4px 10px;border-radius:8px;font-weight:bold;display:inline-block}
+.freq{background:#fef3c7;padding:8px;border-radius:8px;margin-top:6px;font-weight:bold;text-align:center;border:1px dashed #f59e0b}
 </style>
 </head>
 <body>
 <div class="card">
-<div class="purple"><p>Banque Pay 🟣</p><h2>0 MRU</h2><p>**** 2222 - جميع الدول 🌍</p></div>
+<div class="purple"><p>Banque Pay 🟣 - المتجر 🏪 - مشتريات اليوم ✅</p><h2>0 MRU</h2><p>Fournisseur : GHALI - Total Sage : 28 417.40</p></div>
 
-<button class="btn-buy" onclick="show('buy')">🛒 شراء - اختياري</button>
+<button class="btn-store" onclick="show('store')">🏪 المتجر - بالصور</button>
+<button class="btn-store" onclick="show('achat')">📦 تسجيل بضاعة - غدا نكملو</button>
+<button class="btn-buy" onclick="show('buy')">🛒 خدمات - اختياري</button>
 <button class="btn-trans" onclick="show('trans')">💸 تحويل - اختياري</button>
-<button class="btn-emp" onclick="show('emp')">🖤 دخول موظف - ثياب سوداء</button>
-<button class="btn-client" onclick="show('client')">👤 دخول زبون - اختياري</button>
+<button class="btn-emp" onclick="show('emp')">🖤 موظف - ثياب سوداء</button>
 
-<div id="buy" class="box">
-<h3>🛒 جميع الخدمات <span class="opt">- اختياري</span></h3>
-<div class="grid">
-<button class="btn-serv" onclick="openServ('🏨 فندق')">🏨 فندق اختياري</button>
-<button class="btn-serv" onclick="openServ('🏠 برتمان')">🏠 برتمان اختياري</button>
-<button class="btn-serv" onclick="openServ('🚗 سيارات')">🚗 سيارات اختياري</button>
-<button class="btn-serv" onclick="openServ('🚛 شاحنات')">🚛 شاحنات اختياري</button>
-<button class="btn-serv" onclick="openServ('📺 اخبار')">📺 اخبار اختياري</button>
-<button class="btn-serv" onclick="openServ('🐟 اسماك')">🐟 اسماك اختياري</button>
-<button class="btn-serv" onclick="openServ('👞 احذية رجال')">👞 احذية رجال</button>
-<button class="btn-serv" onclick="openServ('👠 احذية نساء')">👠 احذية نساء</button>
-<button class="btn-serv" onclick="openServ('👗 ملابس')">👗 ملابس اختياري</button>
-<button class="btn-serv" onclick="openServ('📱 هواتف')">📱 هواتف اختياري</button>
-<button class="btn-serv" onclick="openServ('💊 صيدلية')">💊 صيدلية اختياري</button>
-<button class="btn-serv" onclick="openServ('⚡ كهرباء')">⚡ كهرباء اختياري</button>
-<button class="btn-serv" onclick="openServ('💧 ماء')">💧 ماء اختياري</button>
-<button class="btn-serv" onclick="openServ('🌐 انترنت')">🌐 انترنت اختياري</button>
-<button class="btn-serv" onclick="openServ('🍔 مطعم')">🍔 مطعم اختياري</button>
-<button class="btn-serv" onclick="openServ('🛒 ماركت')">🛒 ماركت اختياري</button>
-</div>
-<div id="servDetail" style="display:none;margin-top:10px">
-<h3 id="servTitle"></h3>
-<input id="servInput" placeholder="اكتب طلبك - اختياري">
-<input placeholder="السعر MRU - اختياري">
-<button class="btn-buy" onclick="msg('تم الطلب بنجاح ✅ - اختياري')">اطلب الآن - اختياري</button>
-</div>
+<div id="store" class="box" style="display:block">
+<h3>🏪 المتجر - مشتريات اليوم - 6 منتجات</h3>
+<input id="searchRef" placeholder="🔍 بحث بـ Référence - GAZ001 / ECL001 / PRO044 / TAC / 23390 / 90915" oninput="searchRef()">
+<div id="prodList">
 
-<div style="margin-top:15px;border-top:1px solid #ddd;padding-top:10px">
-<h3>➕ إضافة خدمة جديدة</h3>
-<input id="newName" placeholder="اسم الخدمة - مثال : بيع ذهب">
-<input id="newPrice" placeholder="السعر - اختياري">
-<button class="btn-buy" onclick="addServ()">➕ إضافة</button>
-<div id="newList"></div>
+<div class="prod" data-ref="GAZ001"><img src="https://via.placeholder.com/500x300/7C3AED/ffffff?text=Huile+Gazpromneft+GAZ001"><br><span class="ref">GAZ001</span> <b>🛢️ Huile Gazpromneft Premium L 20W-50</b><br><span class="price">بيع : 350 MRU</span> | شراء : 300 MRU<br><span class="stock">Stock : 1</span><div class="freq">🔁 Fréquence : كل 5000 كلم - كل 3 أشهر</div><button class="btn-buy" onclick="msg('تم بيع GAZ001 ✅ - 350 MRU')">🛒 بيع GAZ001</button></div>
+
+<div class="prod" data-ref="ECL001"><img src="https://via.placeholder.com/500x300/22c55e/ffffff?text=Parfum+Eclipse+ECL001+45+Days"><br><span class="ref">ECL001</span> <b>🌸 Parfum Auto Eclips - Cool Cologne - Clip On Vent - 45 Days</b><br><span class="price">بيع : 200 MRU</span> | شراء : 162.50 MRU<br><span class="stock">Stock : 1</span><div class="freq">🔁 Fréquence : 45 Days - كل 45 يوم</div><button class="btn-buy" onclick="msg('تم بيع ECL001 ✅ - 200 MRU')">🛒 بيع ECL001</button></div>
+
+<div class="prod" data-ref="PRO044"><img src="https://via.placeholder.com/500x300/f59e0b/ffffff?text=Pro+Loc+P.44+PRO044"><br><span class="ref">PRO044</span> <b>🔧 Pro Loc P.44 - Professional Fast Adhesive - General Purpose</b><br><span class="price">بيع : 350 MRU</span> | شراء : 250 MRU<br><span class="stock">Stock : 2</span><div class="freq">🔁 Fréquence : عند الحاجة</div><button class="btn-buy" onclick="msg('تم بيع PRO044 ✅')">🛒 بيع PRO044</button></div>
+
+<div class="prod" data-ref="TAC2192302"><img src="https://via.placeholder.com/500x300/000000/ffffff?text=Disque+TOTAL+230"><br><span class="ref">TAC2192302</span> <b>⚙️ Disque à tronçonner TOTAL - Metal & Inox - Ø230 - 230x1.9x22.2mm</b><br><span class="price">بيع : 300 MRU</span> | شراء : 220 MRU<br><span class="stock">Stock : 10</span><div class="freq">🔁 Fréquence : عند الحاجة</div><button class="btn-buy" onclick="msg('تم بيع TAC2192302 ✅')">🛒 بيع TAC2192302</button></div>
+
+<div class="prod" data-ref="23390-64450"><img src="https://via.placeholder.com/500x300/dc2626/ffffff?text=FILTER+FUEL+23390"><br><span class="ref">23390-64450</span> <b>⛽ FILTER FUEL - Filtre à Carburant MK Original - 23390-64450</b><br><span class="price">بيع : 550 MRU</span> | شراء : 400 MRU<br><span class="stock">Stock : 1</span><div class="freq">🔁 Fréquence : كل 10000 كلم - كل 6 أشهر</div><button class="btn-buy" onclick="msg('تم بيع 23390-64450 ✅')">🛒 بيع FILTER FUEL</button></div>
+
+<div class="prod" data-ref="90915-30002-8T"><img src="https://via.placeholder.com/500x300/dc2626/ffffff?text=FILTER+OIL+90915"><br><span class="ref">90915-30002-8T</span> <b>🛢️ FILTER OIL - Filtre à Huile MK Original - 90915-30002-8T</b><br><span class="price">بيع : 350 MRU</span> | شراء : 250 MRU<br><span class="stock">Stock : 1</span><div class="freq">🔁 Fréquence : كل 5000 كلم - مع GAZ001</div><button class="btn-buy" onclick="msg('تم بيع 90915-30002-8T ✅')">🛒 بيع FILTER OIL</button></div>
+
 </div>
 </div>
 
-<div id="trans" class="box">
-<h3>💸 تحويل اموال - اختياري</h3>
-<select><option>Banque Pay - اختياري</option><option>Sedad - اختياري</option><option>Bankily - اختياري</option><option>Masrvi - اختياري</option><option>تحويل دولي - اختياري</option></select>
-<input placeholder="رقم المستلم - اختياري">
-<input placeholder="المبلغ - اختياري">
-<button class="btn-buy" onclick="msg('تم التحويل بنجاح ✅ - اختياري')">تحويل - اختياري</button>
+<div id="achat" class="box">
+<h3>📦 تسجيل بضاعة - نكملو غدا</h3>
+<label>🖼️ صورة البضاعة</label><input type="file" accept="image/*" onchange="previewImg(event)"><img id="prev" style="width:100%;height:180px;object-fit:cover;border-radius:12px;display:none">
+<label>Référence</label><input id="f_ref" placeholder="Référence - مثال : GAZ001">
+<label>Désignation - وصف البضاعة</label><input id="f_des" placeholder="Désignation - الاسم + الماركة + الاستعمال + القياس">
+<label>P.U HT</label><input id="f_pu" type="number" placeholder="P.U HT">
+<label>Qté</label><input id="f_qt" type="number" placeholder="Qté">
+<label>Montant HT</label><input id="f_mont" readonly placeholder="يتحسب وحدو">
+<label>🔁 Fréquence - مكتوب على البضاعة</label><select id="f_freq"><option>كل 5000 كلم - كل 3 أشهر</option><option>45 Days - كل 45 يوم</option><option>كل 10000 كلم - كل 6 أشهر</option><option>عند الحاجة</option></select>
+<label>Prix de Vente</label><input id="f_vente" type="number" placeholder="Prix de Vente">
+<button class="btn-buy" onclick="addAchat()">➕ تسجيل البضاعة بالصورة</button>
 </div>
 
-<div id="emp" class="box">
-<h3>🖤 موظف - ثياب سوداء</h3>
-<input placeholder="اسم الموظف">
-<input placeholder="كود الموظف">
-<button class="btn-emp" onclick="msg('تم دخول الموظف بنجاح 🖤')">دخول</button>
-</div>
-
-<div id="client" class="box">
-<h3>👤 زبون - اختياري</h3>
-<input placeholder="رقم الهاتف - اختياري">
-<button class="btn-buy" onclick="msg('تم دخول الزبون بنجاح 👤')">دخول - اختياري</button>
-</div>
+<div id="buy" class="box"><h3>🛒 خدمات - اختياري</h3><button class="btn-buy" onclick="msg('فندق ✅')">🏨 فندق</button><button class="btn-buy" onclick="msg('برتمان ✅')">🏠 برتمان</button><button class="btn-buy" onclick="msg('سيارات ✅')">🚗 سيارات</button><button class="btn-buy" onclick="msg('اسماك ✅')">🐟 اسماك</button></div>
+<div id="trans" class="box"><h3>💸 تحويل - اختياري</h3><select><option>Banque Pay</option><option>Sedad</option><option>Bankily</option><option>Masrvi</option></select><input placeholder="رقم المستلم"><input placeholder="المبلغ"><button class="btn-buy" onclick="msg('تم التحويل ✅')">تحويل</button></div>
+<div id="emp" class="box"><h3>🖤 موظف - ثياب سوداء</h3><input placeholder="اسم الموظف"><input placeholder="كود الموظف"><button class="btn-emp" onclick="msg('تم دخول الموظف 🖤')">دخول</button></div>
 
 <div id="m" class="msg"></div>
-<p class
+<p class="small">Banque Pay 🟣 | المتجر - مشتريات اليوم - 6 منتجات ✅<br>GHALI - Total 28 417.40 - موظفين : ثياب سوداء 🖤</p>
+</div>
+<script>
+let imgUrl='';
+function show(id){['store','achat','buy','trans','emp'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none')}
+function msg(t){let m=document.getElementById('m');m.style.display='block';m.innerText=t;window.scrollTo(0,document.body.scrollHeight)}
+function searchRef(){let v=document.getElementById('searchRef').value.toUpperCase();document.querySelectorAll('.prod').forEach(p=>{p.style.display=p.getAttribute('data-ref').includes(v)?'block':'none'})}
+function previewImg(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){imgUrl=ev.target.result;let im=document.getElementById('prev');im.style.display='block';im.src=imgUrl};r.readAsDataURL(f)}
+function calc(){let pu=parseFloat(document.getElementById('f_pu').value)||0;let q=parseFloat(document.getElementById('f_qt').value)||0;document.getElementById('f_mont').value=pu&&q?(pu*q).toFixed(2):''}
+document.getElementById('f_pu').addEventListener('input',calc);document.getElementById('f_qt').addEventListener('input',calc);
+function addAchat(){let r=document.getElementById('f_ref').value.toUpperCase();let d=document.getElementById('f_des').value;let pu=parseFloat(document.getElementById('f_pu').value)||0;let q=parseFloat(document.getElementById('f_qt').value)||0;let vente=document.getElementById('f_vente').value||pu;let freq=document.getElementById('f_freq').value;let photo=imgUrl||'https://via.placeholder.com/500x300/7C3AED/ffffff?text='+encodeURIComponent(r);if(!r||!d||!pu||!q){alert('اكتب Référence + Désignation + P.U HT + Qté');return}let p=document.createElement('div');p.className='prod';p.setAttribute('data-ref',r);p.innerHTML='<img src="'+photo+'"><br><span class="ref">'+r+'</span> <b>'+d+'</b><br><span class="price">بيع : '+vente+' MRU</span> | شراء : '+pu+' MRU<br><div class="freq">🔁 Fréquence : '+freq+'</div><button class="btn-buy" onclick="msg(\'تم بيع '+r+' ✅\')">🛒 بيع '+r+'</button>';document.getElementById('prodList').appendChild(p);msg('تم تسجيل البضاعة بالصورة ✅ '+r+' - '+d);show('store');imgUrl=''}
+</script>
+</body>
+</html>
