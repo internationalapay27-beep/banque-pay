@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banque Pay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f0f2f5;padding:15px}
+.card{background:#fff;border-radius:15px;padding:15px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
+h2{text-align:center;color:#0a7a42;margin:5px 0 15px}
+label{font-weight:bold;display:block;margin:12px 0 5px}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:16px;text-align:center;direction:ltr}
+button{width:100%;padding:14px;border:0;border-radius:10px;font-size:16px;font-weight:bold;color:#fff;cursor:pointer;margin-top:10px}
+.green{background:#0a7a42}.blue{background:#1877f2}.dark{background:#333}
+.msg{text-align:center;font-weight:bold;margin-top:10px;color:#0a7a42;min-height:20px}
+.err{color:red}.box{background:#e8f5e9;padding:12px;border-radius:10px;text-align:center;font-weight:bold;color:#0a7a42;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>🏦 Banque Pay</h2>
+<div id="status" class="box">مرحبا، فعل المرسل أولا</div>
+</div>
+
+<div class="card">
+<h2>1️⃣ تفعيل رقم المرسل</h2>
+<label>رقم المرسل</label>
+<input id="senderPhone" placeholder="+222XXXXXXXX" value="+222">
+<button class="green" onclick="sendSender()">إرسال SMS للمرسل</button>
+<label>كود SMS - 4 أرقام</label>
+<input id="senderCode" placeholder="1234" maxlength="4" inputmode="numeric">
+<button class="blue" onclick="verifySender()">تأكيد كود المرسل ✅</button>
+<div id="senderMsg" class="msg"></div>
+</div>
+
+<div class="card">
+<h2>2️⃣ تفعيل رقم المستقبل</h2>
+<label>رقم المستقبل</label>
+<input id="receiverPhone" placeholder="+222XXXXXXXX" value="+222">
+<button class="green" onclick="sendReceiver()">إرسال SMS للمستقبل</button>
+<label>كود SMS - 4 أرقام</label>
+<input id="receiverCode" placeholder="1234" maxlength="4" inputmode="numeric">
+<button class="blue" onclick="verifyReceiver()">تأكيد كود المستقبل ✅</button>
+<div id="receiverMsg" class="msg"></div>
+</div>
+
+<div class="card">
+<h2>3️⃣ التحويل</h2>
+<label>المبلغ (MRU)</label>
+<input id="amount" type="number" placeholder="مثال: 500">
+<label>كلمة السر</label>
+<input id="pass" type="password" placeholder="كلمة السر">
+<button class="dark" onclick="doTransfer()">تحويل 💸</button>
+<div id="transferMsg" class="msg"></div>
+</div>
+
+<script>
+const TEST_CODE="1234";
+let senderActive=false, receiverActive=false;
+let senderNum="", receiverNum="";
+
+function clean(p){p=p.trim(); if(p.startsWith("00")) p="+"+p.slice(2); if(!p.startsWith("+")) p="+222"+p.replace(/^222/,""); return p;}
+function isValid(p){return /^\+222[0-9]{8}$/.test(p);}
+
+function sendSender(){
+  senderNum=clean(document.getElementById("senderPhone").value);
+  document.getElementById("senderPhone").value=senderNum;
+  if(!isValid(senderNum)){alert("الرقم غالط، لازم يبدا بـ +222 و فيه 8 أرقام بعدها");return;}
+  alert("وضع التجربة ✅\nاكتب الكود: 1234");
+  document.getElementById("senderMsg").textContent="اكتب الكود 1234";
+}
+function verifySender(){
+  let c=document.getElementById("senderCode").value.trim();
+  if(c!==TEST_CODE){document.getElementById("senderMsg").textContent="الكود غالط، اكتب 1234";document.getElementById("senderMsg").className="msg err";return;}
+  senderActive=true;
+  document.getElementById("senderMsg").textContent="المرسل مفعل ✅ "+senderNum;
+  document.getElementById("senderMsg").className="msg";
+  document.getElementById("status").textContent="المرسل مفعل ✅، فعل المستقبل درك";
+}
+function sendReceiver(){
+  receiverNum=clean(document.getElementById("receiverPhone").value);
+  document.getElementById("receiverPhone").value=receiverNum;
+  if(!isValid(receiverNum)){alert("الرقم غالط");return;}
+  alert("وضع التجربة ✅\nاكتب الكود: 1234");
+  document.getElementById("receiverMsg").textContent="اكتب الكود 1234";
+}
+function verifyReceiver(){
+  let c=document.getElementById("receiverCode").value.trim();
+  if(c!==TEST_CODE){document.getElementById("receiverMsg").textContent="الكود غالط، اكتب 1234";document.getElementById("receiverMsg").className="msg err";return;}
+  receiverActive=true;
+  document.getElementById("receiverMsg").textContent="المستقبل مفعل ✅ "+receiverNum;
+  document.getElementById("receiverMsg").className="msg";
+  document.getElementById("status").textContent="الزوز مفعلين ✅، تقدر تحول درك";
+}
+function doTransfer(){
+  if(!senderActive){alert("فعل المرسل أولا");return;}
+  if(!receiverActive){alert("فعل المستقبل أولا");return;}
+  let amt=document.getElementById("amount").value;
+  if(!amt || amt<=0){alert("اكتب المبلغ");return;}
+  document.getElementById("transferMsg").textContent="تم التحويل ✅ "+amt+" MRU من "+senderNum+" إلى "+receiverNum;
+  alert("تم التحويل ✅\n"+amt+" MRU");
+}
+</script>
+</body>
+</html>
