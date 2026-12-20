@@ -1,23 +1,93 @@
-<!-- زيد هاذي في قسم الشراء، تحت الخدمات -->
-<div style="margin-top:10px">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banque Pay - اختياري</title>
+<style>
+body{margin:0;font-family:Arial;background:#f3f0ff;padding:12px}
+.card{background:#fff;border-radius:20px;padding:15px;max-width:480px;margin:auto}
+.purple{background:linear-gradient(135deg,#7C3AED,#A855F7);color:#fff;border-radius:20px;padding:20px}
+button{width:100%;padding:14px;border:0;border-radius:14px;font-size:17px;font-weight:bold;margin-top:9px}
+.btn-buy{background:#7C3AED;color:#fff}
+.btn-trans{background:#fff;color:#7C3AED;border:2px solid #7C3AED}
+.btn-emp{background:#000;color:#22c55e;border:2px solid #22c55e}
+.btn-client{background:#f0f0f0;color:#000}
+.btn-serv{background:#fff;color:#000;border:2px solid #eee;text-align:right}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin-top:8px;box-sizing:border-box}
+.box{background:#f9f5ff;padding:12px;border-radius:14px;margin-top:12px;display:none}
+.msg{background:#dcfce7;padding:12px;border-radius:12px;margin-top:10px;text-align:center;font-weight:bold;display:none}
+.small{text-align:center;color:#666;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid button{font-size:14px;padding:12px}
+.opt{color:#7C3AED;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="purple"><p>Banque Pay 🟣</p><h2>0 MRU</h2><p>**** 2222 - جميع الدول 🌍</p></div>
+
+<button class="btn-buy" onclick="show('buy')">🛒 شراء - اختياري</button>
+<button class="btn-trans" onclick="show('trans')">💸 تحويل - اختياري</button>
+<button class="btn-emp" onclick="show('emp')">🖤 دخول موظف - ثياب سوداء</button>
+<button class="btn-client" onclick="show('client')">👤 دخول زبون - اختياري</button>
+
+<div id="buy" class="box">
+<h3>🛒 جميع الخدمات <span class="opt">- اختياري</span></h3>
+<div class="grid">
+<button class="btn-serv" onclick="openServ('🏨 فندق')">🏨 فندق اختياري</button>
+<button class="btn-serv" onclick="openServ('🏠 برتمان')">🏠 برتمان اختياري</button>
+<button class="btn-serv" onclick="openServ('🚗 سيارات')">🚗 سيارات اختياري</button>
+<button class="btn-serv" onclick="openServ('🚛 شاحنات')">🚛 شاحنات اختياري</button>
+<button class="btn-serv" onclick="openServ('📺 اخبار')">📺 اخبار اختياري</button>
+<button class="btn-serv" onclick="openServ('🐟 اسماك')">🐟 اسماك اختياري</button>
+<button class="btn-serv" onclick="openServ('👞 احذية رجال')">👞 احذية رجال</button>
+<button class="btn-serv" onclick="openServ('👠 احذية نساء')">👠 احذية نساء</button>
+<button class="btn-serv" onclick="openServ('👗 ملابس')">👗 ملابس اختياري</button>
+<button class="btn-serv" onclick="openServ('📱 هواتف')">📱 هواتف اختياري</button>
+<button class="btn-serv" onclick="openServ('💊 صيدلية')">💊 صيدلية اختياري</button>
+<button class="btn-serv" onclick="openServ('⚡ كهرباء')">⚡ كهرباء اختياري</button>
+<button class="btn-serv" onclick="openServ('💧 ماء')">💧 ماء اختياري</button>
+<button class="btn-serv" onclick="openServ('🌐 انترنت')">🌐 انترنت اختياري</button>
+<button class="btn-serv" onclick="openServ('🍔 مطعم')">🍔 مطعم اختياري</button>
+<button class="btn-serv" onclick="openServ('🛒 ماركت')">🛒 ماركت اختياري</button>
+</div>
+<div id="servDetail" style="display:none;margin-top:10px">
+<h3 id="servTitle"></h3>
+<input id="servInput" placeholder="اكتب طلبك - اختياري">
+<input placeholder="السعر MRU - اختياري">
+<button class="btn-buy" onclick="msg('تم الطلب بنجاح ✅ - اختياري')">اطلب الآن - اختياري</button>
+</div>
+
+<div style="margin-top:15px;border-top:1px solid #ddd;padding-top:10px">
 <h3>➕ إضافة خدمة جديدة</h3>
-<input id="newName" placeholder="اسم الخدمة الجديدة - مثال : بيع ذهب">
+<input id="newName" placeholder="اسم الخدمة - مثال : بيع ذهب">
 <input id="newPrice" placeholder="السعر - اختياري">
 <button class="btn-buy" onclick="addServ()">➕ إضافة</button>
-</div>
 <div id="newList"></div>
+</div>
+</div>
 
-<script>
-function addServ(){
-let n=document.getElementById('newName').value;
-let p=document.getElementById('newPrice').value;
-if(!n){alert('اكتب اسم الخدمة');return}
-let d=document.createElement('div');
-d.style.cssText='background:#fff;padding:12px;border-radius:12px;margin-top:8px;border:1px solid #eee';
-d.innerHTML='✅ '+n+' - '+(p?p+' MRU':'سعر اختياري');
-document.getElementById('newList').appendChild(d);
-msg('تمت إضافة الخدمة بنجاح ✅ - '+n);
-document.getElementById('newName').value='';
-document.getElementById('newPrice').value='';
-}
-</script>
+<div id="trans" class="box">
+<h3>💸 تحويل اموال - اختياري</h3>
+<select><option>Banque Pay - اختياري</option><option>Sedad - اختياري</option><option>Bankily - اختياري</option><option>Masrvi - اختياري</option><option>تحويل دولي - اختياري</option></select>
+<input placeholder="رقم المستلم - اختياري">
+<input placeholder="المبلغ - اختياري">
+<button class="btn-buy" onclick="msg('تم التحويل بنجاح ✅ - اختياري')">تحويل - اختياري</button>
+</div>
+
+<div id="emp" class="box">
+<h3>🖤 موظف - ثياب سوداء</h3>
+<input placeholder="اسم الموظف">
+<input placeholder="كود الموظف">
+<button class="btn-emp" onclick="msg('تم دخول الموظف بنجاح 🖤')">دخول</button>
+</div>
+
+<div id="client" class="box">
+<h3>👤 زبون - اختياري</h3>
+<input placeholder="رقم الهاتف - اختياري">
+<button class="btn-buy" onclick="msg('تم دخول الزبون بنجاح 👤')">دخول - اختياري</button>
+</div>
+
+<div id="m" class="msg"></div>
+<p class
